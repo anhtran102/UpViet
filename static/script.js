@@ -2,58 +2,58 @@
 const products = [
     {
         id: 1,
-        name: "Strawberry Fresh Tea",
-        description: "Fresh strawberries blended with premium green tea",
-        price: 5.99,
+        name: "Trà Dâu Tây Tươi",
+        description: "Dâu tây tươi nguyên trái kết hợp trà xanh thượng hạng, ủ thủ công",
+        price: 45000,
         emoji: "🍓"
     },
     {
         id: 2,
-        name: "Mango Passion Tea",
-        description: "Tropical mango and passion fruit with black tea",
-        price: 6.49,
+        name: "Trà Xoài Chanh Dây",
+        description: "Xoài chín mọng hoà quyện cùng chanh dây và trà đen đậm vị",
+        price: 49000,
         emoji: "🥭"
     },
     {
         id: 3,
-        name: "Peach Oolong Tea",
-        description: "Sweet peaches infused with oolong tea",
-        price: 5.99,
+        name: "Trà Đào Ô Long",
+        description: "Đào tươi ngọt thanh ủ cùng trà ô long thơm nồng",
+        price: 45000,
         emoji: "🍑"
     },
     {
         id: 4,
-        name: "Lemon Mint Tea",
-        description: "Refreshing lemon and mint with green tea",
-        price: 4.99,
+        name: "Trà Chanh Bạc Hà",
+        description: "Chanh vàng tươi mát kết hợp bạc hà và trà xanh thanh khiết",
+        price: 39000,
         emoji: "🍋"
     },
     {
         id: 5,
-        name: "Watermelon Cooler",
-        description: "Juicy watermelon with hibiscus tea",
-        price: 5.49,
+        name: "Trà Dưa Hấu Mát Lạnh",
+        description: "Dưa hấu tươi mọng nước hoà quyện trà hoa atiso đỏ",
+        price: 42000,
         emoji: "🍉"
     },
     {
         id: 6,
-        name: "Blueberry Bliss",
-        description: "Fresh blueberries with white tea",
-        price: 6.49,
+        name: "Trà Việt Quất Tươi",
+        description: "Việt quất tươi nguyên chất kết hợp trà trắng thanh nhã",
+        price: 49000,
         emoji: "🫐"
     },
     {
         id: 7,
-        name: "Orange Ginger Tea",
-        description: "Zesty orange with a hint of ginger",
-        price: 5.49,
+        name: "Trà Cam Gừng",
+        description: "Cam tươi thơm ngát với gừng ấm nồng, tốt cho sức khoẻ",
+        price: 42000,
         emoji: "🍊"
     },
     {
         id: 8,
-        name: "Pineapple Paradise",
-        description: "Sweet pineapple with jasmine tea",
-        price: 5.99,
+        name: "Trà Dứa Nhài",
+        description: "Dứa ngọt tự nhiên hoà quyện trà nhài thơm ngát",
+        price: 45000,
         emoji: "🍍"
     }
 ];
@@ -76,8 +76,8 @@ function loadProducts() {
             <div class="product-image">${product.emoji}</div>
             <h3>${product.name}</h3>
             <p>${product.description}</p>
-            <div class="product-price">$${product.price.toFixed(2)}</div>
-            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+            <div class="product-price">${formatPrice(product.price)}</div>
+            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Thêm Vào Giỏ</button>
         </div>
     `).join('');
 }
@@ -121,13 +121,13 @@ function updateCartUI() {
 
     // Update cart items
     if (cart.length === 0) {
-        cartItems.innerHTML = '<div class="cart-empty">Your cart is empty</div>';
+        cartItems.innerHTML = '<div class="cart-empty">Giỏ hàng trống</div>';
     } else {
         cartItems.innerHTML = cart.map(item => `
             <div class="cart-item">
                 <div class="cart-item-info">
                     <h4>${item.emoji} ${item.name}</h4>
-                    <p>$${item.price.toFixed(2)} × ${item.quantity}</p>
+                    <p>${formatPrice(item.price)} × ${item.quantity}</p>
                 </div>
                 <div class="cart-item-actions">
                     <button class="qty-btn" onclick="decreaseQuantity(${item.id})">-</button>
@@ -141,7 +141,12 @@ function updateCartUI() {
 
     // Update total
     const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    cartTotal.textContent = total.toFixed(2);
+    cartTotal.textContent = formatPrice(total);
+}
+
+// Format price in VND
+function formatPrice(amount) {
+    return amount.toLocaleString('vi-VN') + '₫';
 }
 
 // Cart Actions
@@ -180,7 +185,7 @@ function toggleCart() {
 // Show Checkout
 function showCheckout() {
     if (cart.length === 0) {
-        alert('Your cart is empty!');
+        alert('Giỏ hàng của bạn đang trống!');
         return;
     }
 
@@ -192,12 +197,12 @@ function showCheckout() {
     checkoutItems.innerHTML = cart.map(item => `
         <div class="checkout-item">
             <span>${item.emoji} ${item.name} × ${item.quantity}</span>
-            <span>$${(item.price * item.quantity).toFixed(2)}</span>
+            <span>${formatPrice(item.price * item.quantity)}</span>
         </div>
     `).join('');
 
     const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-    checkoutTotal.textContent = total.toFixed(2);
+    checkoutTotal.textContent = formatPrice(total);
 
     checkoutModal.classList.add('active');
     toggleCart(); // Close cart sidebar
@@ -236,7 +241,7 @@ function submitOrder(event) {
     console.log('Formatted order:\n', orderText);
 
     // Show success message
-    alert(`Thank you for your order, ${orderData.customer.name}!\n\nYour order has been received and will be processed shortly.\n\nOrder total: $${orderData.total.toFixed(2)}\n\nYou will receive a confirmation email at ${orderData.customer.email}`);
+    alert(`Cảm ơn bạn đã đặt hàng, ${orderData.customer.name}!\n\nĐơn hàng của bạn đã được tiếp nhận và sẽ được xử lý trong thời gian sớm nhất.\n\nTổng đơn hàng: ${formatPrice(orderData.total)}\n\nBạn sẽ nhận được email xác nhận tại ${orderData.customer.email}`);
 
     // Clear cart and close modal
     cart = [];
@@ -250,25 +255,25 @@ function submitOrder(event) {
 
 // Format Order for Email/Chat
 function formatOrderForEmail(orderData) {
-    let text = `🍵 NEW UPTEA ORDER\n\n`;
-    text += `📋 ORDER DETAILS\n`;
-    text += `Date: ${new Date(orderData.orderDate).toLocaleString()}\n\n`;
+    let text = `🍵 ĐƠN HÀNG MỚI - UPTEA\n\n`;
+    text += `📋 CHI TIẾT ĐƠN HÀNG\n`;
+    text += `Ngày: ${new Date(orderData.orderDate).toLocaleString('vi-VN')}\n\n`;
     
-    text += `👤 CUSTOMER INFO\n`;
-    text += `Name: ${orderData.customer.name}\n`;
+    text += `👤 THÔNG TIN KHÁCH HÀNG\n`;
+    text += `Họ tên: ${orderData.customer.name}\n`;
     text += `Email: ${orderData.customer.email}\n`;
-    text += `Phone: ${orderData.customer.phone}\n`;
-    text += `Address: ${orderData.customer.address}\n`;
+    text += `Điện thoại: ${orderData.customer.phone}\n`;
+    text += `Địa chỉ: ${orderData.customer.address}\n`;
     if (orderData.customer.notes) {
-        text += `Notes: ${orderData.customer.notes}\n`;
+        text += `Ghi chú: ${orderData.customer.notes}\n`;
     }
     
-    text += `\n🛒 ORDER ITEMS\n`;
+    text += `\n🛒 SẢN PHẨM ĐẶT MUA\n`;
     orderData.items.forEach(item => {
-        text += `${item.emoji} ${item.name} × ${item.quantity} = $${(item.price * item.quantity).toFixed(2)}\n`;
+        text += `${item.emoji} ${item.name} × ${item.quantity} = ${formatPrice(item.price * item.quantity)}\n`;
     });
     
-    text += `\n💰 TOTAL: $${orderData.total.toFixed(2)}\n`;
+    text += `\n💰 TỔNG CỘNG: ${formatPrice(orderData.total)}\n`;
     
     return text;
 }
